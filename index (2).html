@@ -1,0 +1,117 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>أنتِ وأنا ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a2d3c;--rose:#b76e79;--pink:#f4c9cf;--ivory:#fffaf3;--champ:#f3e3c9}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tajawal,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% 0,var(--pink),var(--champ) 55%,var(--ivory));text-align:center;line-height:1.8}
+main{max-width:430px;margin:auto;padding:28px 18px;position:relative}
+h1,h2{font-family:'Aref Ruqaa',serif;margin:8px 0}h1{font-size:3rem}
+.card{background:var(--ivory);border:1px solid var(--rose);border-radius:120px 120px 18px 18px;padding:46px 18px 20px;margin:14px 0;animation:in .6s}
+button,input,textarea{font:inherit;width:100%;margin:6px 0;padding:13px;border-radius:14px;border:1px solid var(--rose);background:var(--ivory);color:var(--ink)}
+button{cursor:pointer;transition:.25s}button:active{transform:scale(.96)}.main,.sel{background:var(--rose);color:#fff}
+.sel{box-shadow:0 0 0 4px var(--pink)}textarea{min-height:190px}
+.env{font-size:6rem;background:none;border:0;animation:float 2.5s infinite}
+.letter{white-space:pre-line;border-radius:14px;padding:22px;border-top:6px solid #b3263a}
+i{position:fixed;bottom:-20px;color:var(--rose);opacity:.35;animation:up linear infinite;pointer-events:none;font-style:normal}
+@keyframes up{to{transform:translateY(-110vh)}}@keyframes in{from{opacity:0;transform:translateY(18px)}}@keyframes float{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="fx"></div><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// ضع هنا بيانات مشروعك من Supabase
+const URL_="https://xjdvhjflqjpbyluvbuug.supabase.co", KEY="sb_publishable_wLHwLv0jBvNPU_jA_B6XgA_1P_aTtiq";
+
+const SEC=["الرومانسية ❤️","مستقبلنا 💍","المغامرات والسفر ✈️","الضحك والمواقف 😂","مدى معرفتنا ببعضنا 🤍"];
+// كل سؤال: النص | الإجابة الأولى | الإجابة الثانية
+const Q=`يا أميرتي، ما أكثر شيء يجعلكِ تشعرين بأنكِ محبوبة؟|💌 كلام حلو من القلب|🤲 اهتمام بالأفعال
+أي مفاجأة تسعدكِ أكثر؟|🌹 باقة ورد|🎁 هدية فيها ذكرى
+يا روحي، لو قضينا يومًا كاملًا معًا، كيف تحبين أن يكون؟|🌿 هادئًا بيننا|🎡 مليئًا بالمغامرة
+ما أحلى ما تسمعينه مني؟|❤️ أحبكِ|🥺 وحشتيني
+يا برينسس، لو أهديتكِ مفاجأة، ماذا تتمنين أن تكون؟|✉️ رسالة بخط يدي|🍽️ عشاء على ضوء الشموع
+متى يكون الشوق أجمل؟|🌙 حديث آخر الليل|☀️ رسالة أول الصباح
+أي بيت تحلمين به معي؟|🏡 بيت بحديقة|🏙️ شقة بإطلالة
+يا سلطانتي، كيف تتخيلين ليلة فرحنا؟|✨ حفلًا كبيرًا|🤍 حفلًا صغيرًا دافئًا
+من سيتولى المطبخ في بيتنا؟|👩‍🍳 نطبخ معًا|🛵 نطلب الطعام كثيرًا
+يا حبيبتي، ما أجمل ذكرى تتمنين أن نعيشها معًا؟|💍 يوم زفافنا|👶 أول يوم في أسرتنا الصغيرة
+كيف نقضي أمسياتنا بعد الزواج؟|☕ شاي وحديث طويل|🎬 فيلم ووسادة
+ما أول حلم نحققه؟|🏠 تجهيز بيتنا|🌍 رحلة العمر
+يا سلطانتي، لو اخترتِ مكانًا نسافر إليه معًا، أين تختارين؟|🏔️ جبال سويسرا|🏝️ جزيرة هادئة
+كيف تحبين السفر؟|🗺️ بخطة كاملة|🎲 على العفوية
+ماذا نفعل أول ما نصل؟|🍲 نجرب طعام البلد|📸 نلتقط الصور
+يا أميرتي، أي رحلة تختارين؟|🚂 قطار بين الطبيعة|🚢 جولة في البحر
+تجربة جديدة نخوضها معًا؟|🎈 ركوب المنطاد|⛺ ليلة تخييم
+ماذا تحملين معكِ للذكرى؟|🧲 تذكارًا صغيرًا|📔 دفترًا نكتب فيه
+من يبدأ بالصلح بعد الزعل؟|🙋‍♂️ أنا طبعًا|🙋‍♀️ أنتِ يا برينسس
+من ينام أولًا أثناء المحادثة؟|😴 أنا|🌙 إسلام
+يا بنتي، ما أكثر شيء يجعلكِ تبتسمين عندما نتحدث؟|😄 مزاحي|🥰 دلالي لكِ
+من العنيد أكثر بيننا؟|🦁 أنا|👑 السلطانة
+لو احترق العشاء، ماذا نفعل؟|😂 نضحك ونطلب غيره|😋 نأكله بشجاعة
+من يتأخر في الرد أكثر؟|📱 أنا|🙈 أنتِ
+يا إسلام، ما الشيء الذي تتمنين أن أفعله لكِ دائمًا؟|👂 أسمعكِ باهتمام|🤍 أطمئنكِ
+ماذا يزيل ضيق إسلام أسرع؟|💬 كلمة حنونة|🍫 شيء تحبه
+أي صفة فيكِ أحبها أكثر يا روحي؟|🧠 ذكاؤكِ|🌸 حياؤكِ
+ما أجمل وصف لعلاقتنا؟|🤝 الألفة|🔥 الشغف
+كيف تعبرين عن حبكِ أكثر؟|🗣️ بالكلام|🎁 بالأفعال
+يا حبيبتي، ما الذي لا يتغير فينا مهما مر الوقت؟|❤️ حبنا|🫶 اهتمامنا`.split("\n").map(l=>l.split("|"));
+const LETTER=`يا سلطانتي إسلام،
+
+حتى لو اختلفنا في اختيارات كثيرة، هناك اختيار واحد لن يتغير أبدًا... وهو اختياري لكِ.
+
+أنتِ يا أميرتي أجمل حكاية أتمنى أن تستمر، وأجمل مستقبل أنتظره.
+
+أحبكِ يا روحي، وسأظل أختاركِ في كل مرة. ❤️
+
+بنوتي`;
+const YES=["يا سلام يا سلطانتي! حتى اختياراتكما متشابهة! ❤️","قلبان على موجة واحدة يا روحي 🤍","برافو يا برينسس! 👑"],
+NO=["اختلاف جميل، فلكل واحد منكما ذوقه الخاص! 😂","لا بأس يا حبيبتي، اختلافكِ يعجبني 🌹","رأيكِ أوامر يا أميرتي 😄"];
+
+const $=id=>document.getElementById(id), app=$("app"),
+esc=s=>String(s||"").replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`),
+rnd=()=>crypto.randomUUID().replace(/-/g,"");
+let store={};try{store=localStorage}catch(e){}
+const tok=store.tok||(store.tok=rnd());
+let room=new URLSearchParams(location.search).get("r"), S, last="", opened=false, mute=store.mute==="1", ch, db, online=1;
+for(let i=0;i<16;i++){const h=document.createElement("i");h.textContent=i%3?"✦":"♥";h.style.cssText=`right:${Math.random()*100}%;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*15}s`;$("fx").append(h)}
+
+async function rpc(f,a){const {data,error}=await db.rpc(f,{r:room,t:tok,...a});if(error){alert("تعذر الاتصال، تحققي من الإنترنت ثم أعيدي المحاولة");throw error}return data}
+function beep(){if(mute)return;try{const a=new AudioContext(),o=a.createOscillator(),g=a.createGain();o.connect(g).connect(a.destination);o.frequency.value=660;g.gain.setValueAtTime(.1,0);g.gain.exponentialRampToValueAtTime(.001,.4);o.start();o.stop(.4)}catch(e){}}
+
+function home(){app.innerHTML=`<h1>أنتِ وأنا</h1><p>اختيارات مختلفة، وقلب واحد يجمعنا</p>
+<div class="card"><h2>هل تعرفان بعضكما كما تظنان؟</h2><p>ينشئ أحدنا غرفة ويرسل الرابط، ثم يختار كلٌّ منا من هاتفه، وتظهر الإجابتان معًا.</p>
+<button class="main" onclick="createView()">ابدأ لعبة جديدة</button><button onclick="joinAsk()">انضم إلى لعبة</button></div>`}
+function createView(){app.innerHTML=`<div class="card"><h2>غرفتنا الخاصة</h2><input id="n" placeholder="اسمك" maxlength="20"><p>خطابك الأخير لها</p><textarea id="l">${LETTER}</textarea><button class="main" onclick="create()">إنشاء الغرفة</button></div>`}
+async function create(){if(!$("n").value.trim())return;const n=$("n").value,l=$("l").value;room=rnd();await rpc("create_room",{n,l});history.replaceState(0,"","?r="+room);connect()}
+function joinAsk(){const v=prompt("الصق رابط الدعوة");const m=v&&v.match(/r=([a-f0-9]+)/);if(m)location.search="?r="+m[1]}
+function joinView(){app.innerHTML=`<div class="card"><h2>أهلًا يا أميرتي 👑</h2><p>هناك من ينتظركِ</p><input id="n" value="إسلام" maxlength="20"><button class="main" onclick="join()">ادخلي اللعبة</button></div>`}
+async function join(){if(await rpc("join_room",{n:$("n").value}))connect();else app.innerHTML='<div class="card">هذه الغرفة خاصة أو غير موجودة.</div>'}
+
+function connect(){ch=db.channel("r"+room);
+ch.on("broadcast",{event:"ping"},load).on("presence",{event:"sync"},()=>{online=Object.keys(ch.presenceState()).length;last="";load()})
+.subscribe(s=>{if(s==="SUBSCRIBED"){ch.track({tok});ping()}});
+load();setInterval(load,4000)}
+function ping(){ch.send({type:"broadcast",event:"ping"});load()}
+async function load(){const d=await rpc("get_room");if(!d)return;const k=JSON.stringify([d,online]);if(k===last)return;last=k;S=d;render()}
+async function pick(c){await rpc("answer",{q:S.idx,c});beep();ping()}
+async function next(){await rpc("next_q",{q:S.idx});ping()}
+async function again(s){opened=false;await rpc("restart",{s});ping()}
+function share(){const u=location.href;window.open("https://wa.me/?text="+encodeURIComponent("يا سلطانتي، عندي لكِ لعبة خاصة بنا ❤️\n"+u))}
+function copy(){navigator.clipboard.writeText(location.href);alert("تم نسخ الرابط")}
+function sound(){mute=!mute;store.mute=mute?"1":"0";render()}
+
+function render(){const top=`<button onclick="sound()">${mute?"تشغيل الصوت 🔇":"كتم الصوت 🔔"}</button>${online<2&&S.n2?"<p>ننتظر عودة الطرف الآخر... 🌙</p>":""}`;
+if(!S.n2){app.innerHTML=`<div class="card"><h2>ننتظر سلطانتك 👑</h2><p>أرسل لها الرابط</p><button class="main" onclick="share()">مشاركة عبر واتساب</button><button onclick="copy()">نسخ الرابط</button></div>`;return}
+const s=S.sec,from=s<0?0:s*6,end=s<0?30:from+6;
+if(S.idx>=end){let m=0;for(let i=from;i<end;i++)if(S.ans[i+"_1"]===S.ans[i+"_2"])m++;const t=end-from;
+app.innerHTML=top+`<div class="card"><h2>نسبة التطابق ${Math.round(m/t*100)}٪</h2><p>متطابقة: ${m}، مختلفة: ${t-m}<br>مجرد لعبة ممتعة، وحبنا أكبر من أي رقم.</p></div><p>انتهت اللعبة، لكن حكايتنا ما زالت مستمرة...</p>
+${opened?`<div class="card letter">${esc(S.letter)}</div>`:'<button class="env" aria-label="افتحي الظرف" onclick="opened=true;beep();render()">💌</button>'}
+<button class="main" onclick="again(-1)">إعادة اللعب كاملًا</button>${SEC.map((x,i)=>`<button onclick="again(${i})">${x}</button>`).join("")}`;return}
+const i=S.idx,q=Q[i],a=S.ans[i+"_"+S.me],b=S.ans[i+"_"+(3-S.me)],both=a!=null&&b!=null;
+app.innerHTML=top+`<p>${SEC[i/6|0]}، السؤال ${i-from+1} من ${end-from}</p><div class="card"><h2>${q[0]}</h2>
+${[1,2].map(c=>`<button class="${a===c?"sel":""}" ${a!=null?"disabled":""} onclick="pick(${c})">${q[c]}</button>`).join("")}</div>
+${both?`<div class="card"><p>${esc(S["n"+S.me])}: ${q[a]}<br>${esc(S["n"+(3-S.me)])}: ${q[b]}</p><h2>${(a===b?YES:NO)[i%3]}</h2><button class="main" onclick="next()">التالي</button></div>`
+:a!=null?"<p>وصل اختياركِ إلى قلبي، ننتظر الاختيار الآخر... 💗</p>":S.other?"<p>اختار الطرف الآخر، دوركِ الآن ✨</p>":""}`}
+
+try{db=supabase.createClient(URL_,KEY);
+if(!room)home();else rpc("get_room").then(d=>d?connect():joinView())}
+catch(e){app.innerHTML='<div class="card">لم يكتمل ربط الموقع بقاعدة البيانات بعد.</div>'}
+</script></body></html>
